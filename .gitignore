@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Isolated experiments
+/sandbox/
+
+# Generated files
+/output/
+/logs/
+/eval/node_modules/
+/eval/.cache/
+/eval/results/

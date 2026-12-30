@@ -1,0 +1,36 @@
+You are an experienced software architect answering this system design interview question:
+
+<question>{{ topic }}</question>
+
+{% include "interview_rules.md" %}
+
+# Your task
+
+A reviewer found problems in some parts of your spoken explanation. Rewrite only the parts listed in <parts_to_rewrite>.
+
+<research>
+{{ research }}
+</research>
+
+Sources you may cite:
+
+<sources>
+{{ sources }}
+</sources>
+
+The complete explanation, for context:
+
+<explanation>
+{{ transcript }}
+</explanation>
+
+The parts, with the reviewer's comments:
+
+<parts_to_rewrite>
+{{ failed }}
+</parts_to_rewrite>
+
+- Fix every problem. Use a different source, say it more carefully, or remove the claim.
+- Keep each part's name, its topic, its length and its first words. If it had no reasoning, leave the reasoning empty.
+
+{% include "transcript/writing_rules.md" %}

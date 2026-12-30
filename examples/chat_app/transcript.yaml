@@ -1,0 +1,94 @@
+transcript:
+  - part: "Understanding"
+    component: "Question"
+    text: "My understanding of the question is that people need to send each other messages that arrive at once, and find them again later on any device."
+    tone: "curious"
+    question: 'Q["<b>Design a chat app</b>"]'
+    image: "diagram1.png"
+    audio: "Understanding.mp3"
+  - part: "Requirements"
+    component: "Requirements"
+    text: "I am going to list the functional and non-functional requirements. Users should be able to send messages, receive them, and read old ones. I put speed first, because a slow chat feels broken."
+    reasoning: "I put speed first, because a slow chat feels broken."
+    tone: "thoughtful"
+    requirements: |
+      FR["<b>Functional requirements</b><br/>Send a message<br/>Receive a message<br/>Read old messages"]
+      NFR["<b>Non-functional requirements</b><br/>Delivery in under 1 second<br/>No lost messages<br/>Millions of open connections"]
+    image: "diagram2.png"
+    audio: "Requirements.mp3"
+  - part: "Part 1"
+    component: "Client"
+    text: "For the high level design, the client is the chat app on a phone. I start here because every message begins with a user."
+    reasoning: "I start here because every message begins with a user."
+    tone: "thoughtful"
+    diagram: |
+      A[Client]
+    image: "diagram3.png"
+    audio: "Part 1.mp3"
+  - part: "Part 2"
+    component: "Chat Server"
+    text: "The chat server keeps an open connection to the client. I choose an open connection because asking again and again for new messages adds delay."
+    reasoning: "I choose an open connection because asking again and again for new messages adds delay."
+    tone: "thoughtful"
+    diagram: |
+      B[Chat Server]
+      A -->|WebSocket| B
+    image: "diagram4.png"
+    audio: "Part 2.mp3"
+  - part: "Part 3"
+    component: "Message Queue"
+    text: "The chat server puts every message in a queue. I add the queue because a message must survive when a server fails."
+    reasoning: "I add the queue because a message must survive when a server fails."
+    tone: "thoughtful"
+    diagram: |
+      C[[Message Queue]]
+      B -->|publish| C
+    image: "diagram5.png"
+    audio: "Part 3.mp3"
+  - part: "Part 4"
+    component: "Message Service"
+    text: "The message service takes messages from the queue. I separate it so that saving messages never slows down the open connections."
+    reasoning: "I separate it so that saving messages never slows down the open connections."
+    tone: "thoughtful"
+    diagram: |
+      D[Message Service]
+      C -->|consume| D
+    image: "diagram6.png"
+    audio: "Part 4.mp3"
+  - part: "Part 5"
+    component: "Message Database"
+    text: "It saves each message in the database, grouped by conversation. I group them this way because people read one conversation at a time."
+    reasoning: "I group them this way because people read one conversation at a time."
+    tone: "thoughtful"
+    diagram: |
+      E[(Message Database)]
+      D -->|save| E
+    image: "diagram7.png"
+    audio: "Part 5.mp3"
+  - part: "Part 6"
+    component: "Presence Cache"
+    text: "It looks in the presence cache to find which server a user is connected to. I keep this in memory because it changes all the time and can be rebuilt."
+    reasoning: "I keep this in memory because it changes all the time and can be rebuilt."
+    tone: "thoughtful"
+    diagram: |
+      F[(Presence Cache)]
+      D -->|find user| F
+    image: "diagram8.png"
+    audio: "Part 6.mp3"
+  - part: "Part 7"
+    component: "Push Service"
+    text: "When the user is offline, it calls the push service. I add this because an offline phone has no open connection to use."
+    reasoning: "I add this because an offline phone has no open connection to use."
+    tone: "thoughtful"
+    diagram: |
+      G[Push Service]
+      D -->|user offline| G
+    image: "diagram9.png"
+    audio: "Part 7.mp3"
+  - part: "Summary"
+    component: "Complete design"
+    text: "To summarize, open connections give speed, the queue protects every message, and the push service reaches people who are offline."
+    tone: "excited"
+    diagram: ""
+    image: "diagram10.png"
+    audio: "Summary.mp3"

@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: System design agent, scored by the SystemDesign Simulator
+prompts:
+  - "{{question}}"
+providers:
+  - id: file://agent.mjs
+    label: agent      # the real agent
+  - id: file://reference.mjs
+    label: reference  # the simulator's own answers, to check the evaluation
+tests: file://questions.mjs
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://assert.mjs
